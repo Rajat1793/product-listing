@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShopHub — Product Listing</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span>ShopHub</span>
+        </div>
+        <div class="search-wrapper">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search products, brands..."
+          />
+        </div>
+        <div class="header-actions">
+          <span id="cartCount" class="cart-badge">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="badge" id="badgeNum">0</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div class="hero-content">
+        <p class="hero-sub">New Arrivals · Best Deals · Top Brands</p>
+        <h1 class="hero-title">Discover Amazing Products</h1>
+        <p class="hero-desc">
+          Explore our curated collection of top-rated smartphones, laptops, and
+          more.
+        </p>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Controls Bar -->
+      <div class="controls-bar">
+        <div class="category-filters" id="categoryFilters">
+          <button class="filter-btn active" data-category="all">All</button>
+        </div>
+        <div class="sort-wrapper">
+          <label for="sortSelect" class="sort-label">Sort by:</label>
+          <select id="sortSelect" class="sort-select">
+            <option value="default">Default</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating-desc">Highest Rated</option>
+            <option value="discount-desc">Best Discount</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Results Info -->
+      <div class="results-info" id="resultsInfo">
+        <span id="resultsText"></span>
+      </div>
+
+      <!-- Product Grid -->
+      <div class="product-grid" id="productGrid">
+        <!-- Skeleton loaders -->
+        <div class="skeleton-card">
+          <div class="skeleton skeleton-img"></div>
+          <div class="skeleton skeleton-line w-3-4"></div>
+          <div class="skeleton skeleton-line w-1-2"></div>
+          <div class="skeleton skeleton-line w-full"></div>
+          <div class="skeleton skeleton-line w-1-3"></div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton skeleton-img"></div>
+          <div class="skeleton skeleton-line w-3-4"></div>
+          <div class="skeleton skeleton-line w-1-2"></div>
+          <div class="skeleton skeleton-line w-full"></div>
+          <div class="skeleton skeleton-line w-1-3"></div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton skeleton-img"></div>
+          <div class="skeleton skeleton-line w-3-4"></div>
+          <div class="skeleton skeleton-line w-1-2"></div>
+          <div class="skeleton skeleton-line w-full"></div>
+          <div class="skeleton skeleton-line w-1-3"></div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton skeleton-img"></div>
+          <div class="skeleton skeleton-line w-3-4"></div>
+          <div class="skeleton skeleton-line w-1-2"></div>
+          <div class="skeleton skeleton-line w-full"></div>
+          <div class="skeleton skeleton-line w-1-3"></div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton skeleton-img"></div>
+          <div class="skeleton skeleton-line w-3-4"></div>
+          <div class="skeleton skeleton-line w-1-2"></div>
+          <div class="skeleton skeleton-line w-full"></div>
+          <div class="skeleton skeleton-line w-1-3"></div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton skeleton-img"></div>
+          <div class="skeleton skeleton-line w-3-4"></div>
+          <div class="skeleton skeleton-line w-1-2"></div>
+          <div class="skeleton skeleton-line w-full"></div>
+          <div class="skeleton skeleton-line w-1-3"></div>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state hidden" id="emptyState">
+        <i class="fa-solid fa-box-open"></i>
+        <h3>No products found</h3>
+        <p>Try adjusting your search or filter.</p>
+        <button class="btn-primary" id="clearFiltersBtn">Clear Filters</button>
+      </div>
+
+      <!-- Error State -->
+      <div class="error-state hidden" id="errorState">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <h3>Something went wrong</h3>
+        <p id="errorMsg">Failed to load products. Please try again.</p>
+        <button class="btn-primary" id="retryBtn">Retry</button>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination" id="pagination"></div>
+    </main>
+
+    <!-- Product Modal -->
+    <div class="modal-overlay hidden" id="modalOverlay">
+      <div class="modal" id="modal">
+        <button class="modal-close" id="modalClose">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="modal-body" id="modalBody"></div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast hidden" id="toast">
+      <i class="fa-solid fa-circle-check"></i>
+      <span id="toastMsg">Added to cart!</span>
+    </div>
+
+    <footer class="footer">
+      <p>
+        &copy; 2026 ShopHub &mdash; Built for
+        <strong>Web Dev Cohort 2026</strong>
+      </p>
+      <p class="footer-sub">
+        Powered by
+        <a href="https://freeapi.app" target="_blank" rel="noreferrer"
+          >FreeAPI</a
+        >
+      </p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
